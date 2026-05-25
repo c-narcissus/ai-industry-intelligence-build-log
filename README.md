@@ -1,4 +1,4 @@
-# AI 辅助行业资讯分析系统搭建过程记录：以芯片半导体为例（[English Version](#english-version)）
+## AI 辅助行业资讯分析系统搭建过程记录：以芯片半导体为例（[English Version](#english-version)）
 
 > 本仓库 `c-narcissus/ai-industry-intelligence-build-log` 记录的是一个人与 AI 在 7 天内协作搭建“行业资讯分析系统 Demo”的全过程。芯片半导体只是示例行业，本项目重点展示的是 **系统搭建过程、任务拆解方法、Prompt 迭代、工作流设计、阶段性产出和复盘记录**，而不是发布可直接使用的半导体行业研究结论。
 
