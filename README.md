@@ -75,8 +75,8 @@
 | Day 0 | Demo 任务规划与 GitHub 定位 | 这个项目到底展示什么？ | 项目定位、免责声明、仓库叙事、7 天路线 |
 | Day 1 | 建立半导体产业地图与行业世界观 | 行业是什么？产业链如何运转？ | 产业链地图、术语表、核心公司清单、PPT 草稿 |
 | Day 2 | 构建半导体实时资讯源与采集底座 | 最新信息从哪里来？如何持续采集？ | Source Registry、信息源分层、采集字段、实时性策略 |
-| Day 3（待完成） | 建立事件分类、实体体系与预警规则 | 什么信息重要？如何判断优先级？ | 事件 Taxonomy、实体字段、S0–S3 规则、评分模型 |
-| Day 4（待完成） | 设计多智能体分析工作流与 Prompt 体系 | 系统如何分工分析？ | Agent 架构、数据流、Prompt 模板、人工审核流程 |
+| Day 3 | 建立事件分类、实体体系与预警规则 | 什么信息重要？如何判断优先级？ | 事件 Taxonomy、实体字段、S0–S3 规则、评分模型 |
+| Day 4 | 设计多智能体分析工作流与 Prompt 体系 | 系统如何分工分析？ | Agent 架构、数据流、Prompt 模板、人工审核流程 |
 | Day 5（待完成） | 搭建最小可运行 MVP 流程 | 如何跑通采集—分类—分析—报告链路？ | MVP 流程、样例事件库、轻量自动化方案、测试样例 |
 | Day 6（待完成） | 建立报告模板、展示材料与复用组件 | 如何把分析结果变成可展示产出？ | 快讯/日报/周报/专题模板、PPT 样例、可复用 Prompt/Skill |
 | Day 7（待完成） | 汇总 GitHub 仓库、复盘与迁移路线 | 如何把过程整理成公开示范项目？ | README、目录结构、产出索引、局限性说明、30/90 天路线图 |
@@ -85,21 +85,33 @@
 
 ## 已归档产出索引
 
-当前仓库已登记 **Day 0–Day 2** 三个文件夹中的产出和 ChatGPT 交互记录。除非另有说明，下列文件均为 **AI 辅助生成 / ChatGPT 交互生成的 Demo 材料**，内容 **未经专业核验**，仅用于展示搭建过程、提示词迭代和阶段性产出形态。
+当前仓库已登记 **Day 0–Day 4** 五个文件夹中的产出和 ChatGPT 交互记录。除非另有说明，下列文件均为 **AI 辅助生成 / ChatGPT 交互生成的 Demo 材料**，内容 **未经专业核验**，仅用于展示搭建过程、提示词迭代和阶段性产出形态。
 
 | 阶段 | 文件夹 | 文件 | 内容标注 |
 |---|---|---|---|
-| Day 0 | `Day_0 demo任务规划_记录` | `DAY0 demo任务规划_chatgpt交互记录.mhtml` | ChatGPT 交互记录；`process-record`；`demo-only` |
+| Day 0 | `Day_0 demo任务规划_记录` | `Day0 chatgpt交互记录.mp4` | ChatGPT 交互录屏；`process-record`；`demo-only` |
 | Day 0 | `Day_0 demo任务规划_记录` | `半导体行业分析师思维方式_AI生成.pdf` | AI 生成演示资料；`ai-generated`；`unverified`；`demo-only` |
 | Day 0 | `Day_0 demo任务规划_记录` | `industry-analyst-thinking-skill-v1.zip` | AI 辅助生成的 Skill / 方法包样例；`ai-generated`；`sample-only` |
-| Day 1 | `Day_1 半导体世界观建立_记录` | `DAY1 半导体世界观建立_chatgpt交互记录.mhtml` | ChatGPT 交互记录；`process-record`；`demo-only` |
+| Day 1 | `Day_1 半导体世界观建立_记录` | `DAY1 chatgpt交互记录.mp4` | ChatGPT 交互录屏；`process-record`；`demo-only` |
 | Day 1 | `Day_1 半导体世界观建立_记录` | `DAY 1全球半导体全产业链关系图(简明版)_AI生成.png` | AI 生成图示；`ai-generated`；`unverified`；`demo-only` |
 | Day 1 | `Day_1 半导体世界观建立_记录` | `半导体世界观_小白速懂_AI生成.pdf` | AI 生成演示资料；`ai-generated`；`unverified`；`demo-only` |
 | Day 1 | `Day_1 半导体世界观建立_记录` | `中国大陆半导体产业链图谱_AI生成.pdf` | AI 生成演示资料；`ai-generated`；`unverified`；`demo-only` |
 | Day 1 | `Day_1 半导体世界观建立_记录` | `industry_day1_worldview_builder_skill.zip` | AI 辅助生成的 Skill / 方法包样例；`ai-generated`；`sample-only` |
-| Day 2 | `Day_2 构建半导体实时情报源与采集底座_记录` | `DAY2 构建半导体实时情报源与采集底座_chatgpt交互记录.mhtml` | ChatGPT 交互记录；`process-record`；`demo-only` |
+| Day 2 | `Day_2 构建半导体实时情报源与采集底座_记录` | `DAY2 chatgpt交互记录.mp4` | ChatGPT 交互录屏；`process-record`；`demo-only` |
 | Day 2 | `Day_2 构建半导体实时情报源与采集底座_记录` | `Day 2 信息源雷达图(高实时版)_ai生成.png` | AI 生成图示；`ai-generated`；`unverified`；`demo-only` |
 | Day 2 | `Day_2 构建半导体实时情报源与采集底座_记录` | `cross_industry_day2_intelligence_builder_skill.zip` | AI 辅助生成的跨行业资讯源 Skill / 方法包样例；`ai-generated`；`sample-only` |
+| Day 2 | `Day_2 构建半导体实时情报源与采集底座_记录` | `Cross-Industry Day2 Intelligence Builder Skill 使用方法举例_AI生成.txt` | AI 生成使用方法示例；`ai-generated`；`sample-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `Day3_事件本体与预警分级体系_半导体情报系统_AI生成.md` | AI 生成事件本体与预警分级说明；`ai-generated`；`unverified`；`demo-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `industry-event-ontology-alerting/SKILL.md` | AI 辅助生成的通用行业事件本体 Skill；`ai-generated`；`sample-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `industry-event-ontology-alerting/scripts/score_event.py` | AI 辅助生成的事件评分脚本样例；`ai-generated`；`sample-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `semiconductor-event-ontology-alerting/SKILL.md` | AI 辅助生成的半导体事件本体 Skill；`ai-generated`；`sample-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `semiconductor-event-ontology-alerting/scripts/score_event.py` | AI 辅助生成的半导体事件评分脚本样例；`ai-generated`；`sample-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `semiconductor-event-ontology-alerting/references/event_ontology.yaml` | AI 辅助生成的事件本体配置样例；`ai-generated`；`sample-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `semiconductor-event-ontology-alerting/references/severity_rules.yaml` | AI 辅助生成的预警分级规则样例；`ai-generated`；`sample-only` |
+| Day 4 | `Day_4 设计多智能体系统架构` | `DAY4_chatgpt交互记录.mp4` | ChatGPT 交互录屏；`process-record`；`demo-only` |
+| Day 4 | `Day_4 设计多智能体系统架构` | `Agent_MultiAgent_SOTA_半导体资讯系统_AI生成.pdf` | AI 生成多智能体与 SOTA 说明资料；`ai-generated`；`unverified`；`demo-only` |
+| Day 4 | `Day_4 设计多智能体系统架构` | `semiconductor-intel-codex-builder.zip` | AI 辅助生成的 Codex Builder Skill / 方法包样例；`ai-generated`；`sample-only` |
+| Day 4 | `Day_4 设计多智能体系统架构` | `semiconductor-intel-codex-builder skill使用方法举例_AI生成.txt` | AI 生成使用方法示例；`ai-generated`；`sample-only` |
 
 ## 核心方法论
 
@@ -225,29 +237,41 @@ This project uses a **Day 0 + Day 1-Day 7** record structure.
 | Day 0 | Demo task planning and GitHub positioning | What does this project actually demonstrate? | Project positioning, disclaimer, repository narrative, 7-day roadmap |
 | Day 1 | Build semiconductor industry map and worldview | What is the industry? How does the value chain work? | Industry chain map, glossary, core company list, PPT draft |
 | Day 2 | Build real-time semiconductor information sources and collection foundation | Where does current information come from? How can it be collected continuously? | Source Registry, source layering, collection fields, timeliness strategy |
-| Day 3 (To Do) | Build event taxonomy, entity system, and alert rules | What information matters? How should priority be judged? | Event taxonomy, entity fields, S0-S3 rules, scoring model |
-| Day 4 (To Do) | Design multi-agent analysis workflow and prompt system | How should the system divide analytical work? | Agent architecture, data flow, prompt templates, human review flow |
+| Day 3 | Build event taxonomy, entity system, and alert rules | What information matters? How should priority be judged? | Event taxonomy, entity fields, S0-S3 rules, scoring model |
+| Day 4 | Design multi-agent analysis workflow and prompt system | How should the system divide analytical work? | Agent architecture, data flow, prompt templates, human review flow |
 | Day 5 (To Do) | Build a minimal runnable MVP workflow | How can collection, classification, analysis, and reporting be connected? | MVP workflow, sample event library, lightweight automation, test samples |
 | Day 6 (To Do) | Build report templates, presentation materials, and reusable components | How can analysis results become presentable outputs? | Flash/daily/weekly/topic templates, PPT samples, reusable prompts/skills |
 | Day 7 (To Do) | Package the GitHub repository, review, and migration path | How can the process be organized as a public demo project? | README, directory structure, output index, limitations, 30/90-day roadmap |
 
 ## Archived Output Index
 
-The current repository has registered outputs and ChatGPT interaction records from **Day 0-Day 2**. Unless otherwise noted, the following files are **AI-assisted / ChatGPT-generated Demo materials**. They are **professionally unverified** and are only used to show the build process, prompt iteration, and staged output forms.
+The current repository has registered outputs and ChatGPT interaction records from **Day 0-Day 4**. Unless otherwise noted, the following files are **AI-assisted / ChatGPT-generated Demo materials**. They are **professionally unverified** and are only used to show the build process, prompt iteration, and staged output forms.
 
 | Stage | Folder | File | Content Marking |
 |---|---|---|---|
-| Day 0 | `Day_0 demo任务规划_记录` | `DAY0 demo任务规划_chatgpt交互记录.mhtml` | ChatGPT interaction record; `process-record`; `demo-only` |
+| Day 0 | `Day_0 demo任务规划_记录` | `Day0 chatgpt交互记录.mp4` | ChatGPT interaction recording; `process-record`; `demo-only` |
 | Day 0 | `Day_0 demo任务规划_记录` | `半导体行业分析师思维方式_AI生成.pdf` | AI-generated demo material; `ai-generated`; `unverified`; `demo-only` |
 | Day 0 | `Day_0 demo任务规划_记录` | `industry-analyst-thinking-skill-v1.zip` | AI-assisted skill / method package sample; `ai-generated`; `sample-only` |
-| Day 1 | `Day_1 半导体世界观建立_记录` | `DAY1 半导体世界观建立_chatgpt交互记录.mhtml` | ChatGPT interaction record; `process-record`; `demo-only` |
+| Day 1 | `Day_1 半导体世界观建立_记录` | `DAY1 chatgpt交互记录.mp4` | ChatGPT interaction recording; `process-record`; `demo-only` |
 | Day 1 | `Day_1 半导体世界观建立_记录` | `DAY 1全球半导体全产业链关系图(简明版)_AI生成.png` | AI-generated chart; `ai-generated`; `unverified`; `demo-only` |
 | Day 1 | `Day_1 半导体世界观建立_记录` | `半导体世界观_小白速懂_AI生成.pdf` | AI-generated demo material; `ai-generated`; `unverified`; `demo-only` |
 | Day 1 | `Day_1 半导体世界观建立_记录` | `中国大陆半导体产业链图谱_AI生成.pdf` | AI-generated demo material; `ai-generated`; `unverified`; `demo-only` |
 | Day 1 | `Day_1 半导体世界观建立_记录` | `industry_day1_worldview_builder_skill.zip` | AI-assisted skill / method package sample; `ai-generated`; `sample-only` |
-| Day 2 | `Day_2 构建半导体实时情报源与采集底座_记录` | `DAY2 构建半导体实时情报源与采集底座_chatgpt交互记录.mhtml` | ChatGPT interaction record; `process-record`; `demo-only` |
+| Day 2 | `Day_2 构建半导体实时情报源与采集底座_记录` | `DAY2 chatgpt交互记录.mp4` | ChatGPT interaction recording; `process-record`; `demo-only` |
 | Day 2 | `Day_2 构建半导体实时情报源与采集底座_记录` | `Day 2 信息源雷达图(高实时版)_ai生成.png` | AI-generated chart; `ai-generated`; `unverified`; `demo-only` |
 | Day 2 | `Day_2 构建半导体实时情报源与采集底座_记录` | `cross_industry_day2_intelligence_builder_skill.zip` | AI-assisted cross-industry information source skill / method package sample; `ai-generated`; `sample-only` |
+| Day 2 | `Day_2 构建半导体实时情报源与采集底座_记录` | `Cross-Industry Day2 Intelligence Builder Skill 使用方法举例_AI生成.txt` | AI-generated usage example; `ai-generated`; `sample-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `Day3_事件本体与预警分级体系_半导体情报系统_AI生成.md` | AI-generated event ontology and alerting notes; `ai-generated`; `unverified`; `demo-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `industry-event-ontology-alerting/SKILL.md` | AI-assisted general industry event ontology skill; `ai-generated`; `sample-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `industry-event-ontology-alerting/scripts/score_event.py` | AI-assisted event scoring script sample; `ai-generated`; `sample-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `semiconductor-event-ontology-alerting/SKILL.md` | AI-assisted semiconductor event ontology skill; `ai-generated`; `sample-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `semiconductor-event-ontology-alerting/scripts/score_event.py` | AI-assisted semiconductor event scoring script sample; `ai-generated`; `sample-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `semiconductor-event-ontology-alerting/references/event_ontology.yaml` | AI-assisted event ontology config sample; `ai-generated`; `sample-only` |
+| Day 3 | `Day_3 设计事件本体与预警分级体系` | `semiconductor-event-ontology-alerting/references/severity_rules.yaml` | AI-assisted alert severity rules sample; `ai-generated`; `sample-only` |
+| Day 4 | `Day_4 设计多智能体系统架构` | `DAY4_chatgpt交互记录.mp4` | ChatGPT interaction recording; `process-record`; `demo-only` |
+| Day 4 | `Day_4 设计多智能体系统架构` | `Agent_MultiAgent_SOTA_半导体资讯系统_AI生成.pdf` | AI-generated multi-agent and SOTA notes; `ai-generated`; `unverified`; `demo-only` |
+| Day 4 | `Day_4 设计多智能体系统架构` | `semiconductor-intel-codex-builder.zip` | AI-assisted Codex Builder skill / method package sample; `ai-generated`; `sample-only` |
+| Day 4 | `Day_4 设计多智能体系统架构` | `semiconductor-intel-codex-builder skill使用方法举例_AI生成.txt` | AI-generated usage example; `ai-generated`; `sample-only` |
 
 ## Core Methodology
 

@@ -1,0 +1,6 @@
+请使用 Cross-Industry Day2 Intelligence Builder Skill。
+行业：新能源电池产业链
+Day1 输出：上游矿产 → 精炼 → 正负极材料 → 电芯 → 电池包 → 整车厂 → 回收
+目标：供应链风险和行业情报预警
+实时性要求：高
+请生成完整 Day2 方案。

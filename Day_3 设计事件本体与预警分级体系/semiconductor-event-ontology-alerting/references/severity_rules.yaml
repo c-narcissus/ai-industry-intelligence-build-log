@@ -1,0 +1,104 @@
+version: 1.0.0
+created: '2026-05-28'
+scoring_formula:
+  severity_score_0_100: 0.22*market_or_capacity_impact + 0.18*supply_chain_centrality
+    + 0.16*event_type_base_risk + 0.12*entity_importance + 0.10*source_confidence
+    + 0.08*novelty + 0.08*time_urgency + 0.06*public_verifiability
+  confidence_score_0_100: 0.35*source_confidence + 0.20*source_independence + 0.15*evidence_specificity
+    + 0.15*public_verifiability + 0.10*historical_source_accuracy + 0.05*recency
+  why_separate: severity衡量影响与紧急性；confidence衡量证据可靠性。高影响低置信事件应进入人工核验，不应自动发布确定性结论。
+thresholds:
+  S0:
+    score: '>=85'
+    meaning: 重大突发/系统性风险/政策硬约束/关键供应中断
+    delivery: 15分钟内快讯+人工确认
+    human_review: mandatory
+  S1:
+    score: 70-84
+    meaning: 重要行业事件，可能影响核心公司、价格、产能、订单或政策边界
+    delivery: 1小时内快讯或专题草稿
+    human_review: recommended
+  S2:
+    score: 45-69
+    meaning: 常规重要事件，纳入日报并跟踪
+    delivery: 日报
+    human_review: optional
+  S3:
+    score: <45
+    meaning: 背景资料、趋势文章、弱信号或知识库更新
+    delivery: 周报/知识库
+    human_review: not_required
+hard_gates_and_caps:
+- rule: policy_final_rule_gate
+  logic: 最终版出口禁令、实体清单、制裁、关税生效，且影响AI芯片/先进设备/关键材料/核心公司 => 最低S1；若影响跨区域供应链或立即停止出货 => S0。
+- rule: major_capacity_disruption_gate
+  logic: 核心fab/存储/先进封装/设备/关键材料出现已证实停产、火灾、地震、停电、网络攻击 => 最低S1；若影响全球关键瓶颈产能>5%或无替代供应 =>
+    S0。
+- rule: social_signal_cap
+  logic: 仅来自社交/论坛/匿名爆料，未被官方或至少两家可靠媒体验证 => 最高S2；如涉及安全事故可临时S1待核验，但必须标记preliminary。
+- rule: paid_only_cap
+  logic: 仅来自付费报告且没有可公开摘要/公开交叉验证 => 最高S1；报告中必须标注“付费源待公开验证”。
+- rule: single_low_reliability_cap
+  logic: 单一低可信源 => 最高S3；不可进入推送链路。
+- rule: public_verifiability_floor
+  logic: 公开官方文件或监管披露可直接验证时，confidence_score至少70；但severity仍按影响计算。
+- rule: entity_importance_boost
+  logic: 事件涉及TSMC、Samsung、SK hynix、Micron、Nvidia、AMD、Broadcom、ASML、AMAT、Lam、KLA、TEL、SMIC、CXMT、YMTC、BIS、MOFCOM、EU等核心实体时，entity_importance至少80。
+- rule: second_order_impact_required
+  logic: S0/S1必须输出至少一条二阶影响路径与下一步验证信号，否则降级为“待分析”。
+score_dimensions:
+  market_or_capacity_impact:
+    '0': 无明显影响
+    '25': 单一非核心公司
+    '50': 细分链条/区域影响
+    '75': 核心供应链/多公司影响
+    '100': 全球瓶颈或政策边界改变
+  supply_chain_centrality:
+    '0': 外围内容
+    '40': 一般终端/非瓶颈
+    '60': 晶圆/封装/设备/材料
+    '80': 先进制程/HBM/CoWoS/EUV/EDA
+    '100': 单点瓶颈或难替代环节
+  event_type_base_risk:
+    market_demand: 60
+    supply_capacity: 75
+    price_inventory: 60
+    technology_roadmap: 55
+    financial_operation: 60
+    policy_legal: 85
+    geopolitical_trade: 80
+    natural_operational_risk: 85
+    investment_ma_financing: 45
+    sentiment_social: 30
+    talent_org: 35
+    security_compliance: 75
+  entity_importance:
+    core_global: 90
+    important_regional: 70
+    emerging_local: 50
+    unknown: 20
+  source_confidence:
+    official_regulatory: 95
+    company_ir_exchange: 90
+    industry_association: 85
+    tier1_news: 75
+    professional_media: 65
+    chinese_industry_media: 55
+    social_verified: 45
+    social_unverified: 20
+  novelty:
+    first_time_or_policy_change: 100
+    major_update: 75
+    incremental_update: 45
+    repeated_background: 20
+  time_urgency:
+    immediate_0_24h: 100
+    week: 70
+    month_quarter: 45
+    long_term: 20
+  public_verifiability:
+    official_url_or_filing: 100
+    public_media_multi_source: 80
+    public_single_source: 55
+    paid_summary_only: 35
+    private_unverifiable: 10

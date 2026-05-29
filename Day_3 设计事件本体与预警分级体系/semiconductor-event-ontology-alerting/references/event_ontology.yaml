@@ -1,0 +1,531 @@
+version: 1.0.0
+created: '2026-05-28'
+project: AI辅助行业情报分析系统搭建 Demo：以芯片半导体为例
+design_principles:
+- 事件不是新闻摘要，而是带证据、实体、影响路径、置信度、可验证下一步的结构化对象。
+- 预警等级由影响和紧急度决定；置信度由来源可靠性和可验证性决定；两者分开计算。
+- 公开信息优先；付费数据只作为增强项，不作为S0/S1预警的唯一依据。
+- 社交/传闻源只能作为弱信号，未经一手或多源验证不得直接升级到S0。
+- 所有事实必须保留 citations/evidence_id，所有推断必须标记为 inference。
+entity_classes:
+  Organization:
+  - Company
+  - GovernmentAgency
+  - IndustryAssociation
+  - Exchange
+  - ResearchInstitution
+  - MediaOutlet
+  - Investor
+  - Supplier
+  - Customer
+  ProductTechnology:
+  - GPU
+  - ASIC
+  - CPU
+  - HBM
+  - DRAM
+  - NAND
+  - CoWoS
+  - ABF_Substrate
+  - EUV
+  - DUV
+  - EDA
+  - IP
+  - GAA
+  - HighNA_EUV
+  - Photoresist
+  - SpecialtyGas
+  SupplyChainNode:
+  - EDA_IP
+  - ChipDesign
+  - Foundry_IDM
+  - Equipment
+  - Materials
+  - Memory
+  - AdvancedPackaging
+  - OSAT
+  - Substrate
+  - Module_Server
+  - EndMarket
+  Geography:
+  - CountryRegion
+  - IndustrialCluster
+  - FabSite
+  - Port
+  - PolicyJurisdiction
+  MarketIndicator:
+  - Revenue
+  - MonthlyRevenue
+  - Bookings
+  - Backlog
+  - ASP
+  - ContractPrice
+  - SpotPrice
+  - InventoryDays
+  - LeadTime
+  - CapEx
+  - Utilization
+  - Yield
+  PolicyInstrument:
+  - ExportControl
+  - EntityList
+  - Tariff
+  - Subsidy
+  - Sanction
+  - InvestmentReview
+  - CourtCase
+  - Regulation
+  Source:
+  - Official
+  - RegulatoryFiling
+  - ExchangeDisclosure
+  - IndustryAssociation
+  - ProfessionalMedia
+  - ChineseIndustryMedia
+  - SocialWeakSignal
+  - AcademicPatent
+  - PaidResearch
+  Evidence:
+  - Document
+  - Quote
+  - Table
+  - Chart
+  - Dataset
+  - SocialPost
+  - Transcript
+  - PressRelease
+  Event:
+  - market_demand
+  - supply_capacity
+  - price_inventory
+  - technology_roadmap
+  - financial_operation
+  - policy_legal
+  - geopolitical_trade
+  - natural_operational_risk
+  - investment_ma_financing
+  - sentiment_social
+  - talent_org
+  - security_compliance
+  ImpactPath:
+  - DirectImpact
+  - SecondOrderImpact
+  - Beneficiary
+  - Loser
+  - ValidationSignal
+  Alert:
+  - S0
+  - S1
+  - S2
+  - S3
+event_types:
+- id: market_demand
+  name: 市场需求
+  definition: 终端、云厂商、汽车、工业或消费电子需求变化导致芯片/设备/材料需求预期变化。
+  subtypes:
+  - hyperscaler_capex_change
+  - ai_server_demand
+  - smartphone_pc_cycle
+  - automotive_semiconductor
+  - industrial_power_semiconductor
+  - customer_order_change
+  public_indicators:
+  - 云厂商CapEx指引
+  - 公司财报/电话会
+  - 服务器ODM月营收
+  - 终端出货公开报告
+  - 公开招标/采购新闻
+  paid_optional:
+  - IDC/Gartner/Omdia终端出货
+  - 券商产业链调研
+  difficulty: M
+  base_severity: S1-S3
+  examples:
+  - 云厂商上调AI数据中心CapEx
+  - AI服务器ODM营收连续超预期
+  impact_metrics:
+  - revenue
+  - bookings
+  - lead_time
+  - inventory
+  - pricing_power
+- id: supply_capacity
+  name: 供应产能
+  definition: 晶圆、封装、HBM、基板、设备、材料等供给能力、良率、交期或产能规划变化。
+  subtypes:
+  - fab_capacity_expansion
+  - cowos_capacity_change
+  - hbm_allocation
+  - substrate_shortage
+  - equipment_delivery_delay
+  - yield_change
+  - power_water_constraint
+  public_indicators:
+  - 公司IR/公告
+  - 月营收
+  - 资本开支公告
+  - 地方政府环评/建厂公告
+  - 招聘/供应商扩产信息
+  paid_optional:
+  - DigiTimes供应链报道
+  - SemiAnalysis深度拆解
+  - TechInsights供应链分析
+  difficulty: M-H
+  base_severity: S0-S2
+  examples:
+  - TSMC CoWoS扩产
+  - HBM良率或交期变化
+  - ABF基板供应紧张
+  impact_metrics:
+  - capacity
+  - shipment
+  - lead_time
+  - gross_margin
+  - capex
+  - utilization
+- id: price_inventory
+  name: 价格库存
+  definition: DRAM/NAND/HBM、晶圆代工、封装、设备或材料价格、库存、交期变化。
+  subtypes:
+  - dram_contract_price
+  - nand_spot_price
+  - hbm_contract_allocation
+  - wafer_price_change
+  - inventory_correction
+  - lead_time_change
+  public_indicators:
+  - 公司财报库存/ASP表述
+  - 公开现货报价网站
+  - 协会/海关数据
+  - 媒体引述的产业链报价
+  paid_optional:
+  - TrendForce/DRAMeXchange
+  - Omdia/Gartner价格数据库
+  - 券商渠道调研
+  difficulty: H
+  base_severity: S1-S3
+  examples:
+  - DRAM合约价上涨
+  - NAND库存周转见底
+  - HBM长协价格上修
+  impact_metrics:
+  - asp
+  - inventory_days
+  - gross_margin
+  - working_capital
+  - pricing_power
+- id: technology_roadmap
+  name: 技术路线
+  definition: 先进制程、封装、存储、设备、EDA/IP、材料技术节点推进或延迟。
+  subtypes:
+  - node_2nm_3nm_gaa
+  - high_na_euv
+  - hbm4_hbm3e
+  - chiplet_packaging
+  - eda_ip_constraint
+  - yield_milestone
+  - qualification_delay
+  public_indicators:
+  - 公司技术论坛/IR
+  - ISSCC/IEDM/Hot Chips公开材料
+  - 设备商发布会
+  - 专利/论文/招聘
+  paid_optional:
+  - TechInsights拆解
+  - SemiAnalysis付费报告
+  - 会议闭门纪要
+  difficulty: M-H
+  base_severity: S1-S3
+  examples:
+  - 2nm量产延后
+  - High-NA EUV客户导入
+  - HBM4认证进展
+  impact_metrics:
+  - time_to_market
+  - node_competitiveness
+  - yield
+  - capex
+  - ecosystem_lock_in
+- id: financial_operation
+  name: 财务经营
+  definition: 营收、毛利率、订单、backlog、bookings、资本开支、指引等变化。
+  subtypes:
+  - revenue_surprise
+  - guidance_revision
+  - gross_margin_change
+  - bookings_backlog
+  - capex_plan
+  - customer_concentration
+  - monthly_revenue
+  public_indicators:
+  - SEC EDGAR/公司IR
+  - 交易所公告
+  - 月营收
+  - 财报电话会文字稿
+  - 投资者日材料
+  paid_optional:
+  - Bloomberg/FactSet一致预期
+  - 券商盈利预测数据库
+  difficulty: E-M
+  base_severity: S1-S3
+  examples:
+  - ASML上调收入指引
+  - TSMC月营收显著超预期
+  - 存储厂毛利率改善
+  impact_metrics:
+  - revenue
+  - gross_margin
+  - eps
+  - capex
+  - order_visibility
+  - valuation_multiple
+- id: policy_legal
+  name: 政策法律
+  definition: 出口管制、实体清单、补贴、关税、反垄断、诉讼、知识产权、制裁、投资审查等。
+  subtypes:
+  - export_control
+  - entity_list
+  - tariff
+  - subsidy_chips_act
+  - investment_screening
+  - sanction
+  - lawsuit_ip
+  - antitrust
+  public_indicators:
+  - BIS/Federal Register
+  - NIST CHIPS
+  - EU/日本/中国官方公告
+  - 法院/监管文件
+  - 商务部/工信部/海关公告
+  paid_optional:
+  - 法律数据库
+  - Bloomberg Law
+  - 政策顾问简报
+  difficulty: E-M
+  base_severity: S0-S2
+  examples:
+  - BIS修改AI芯片出口许可
+  - 实体清单新增设备/EDA企业
+  - 关键材料出口限制
+  impact_metrics:
+  - addressable_market
+  - shipment_permission
+  - compliance_cost
+  - supply_chain_reconfiguration
+  - customer_access
+- id: geopolitical_trade
+  name: 地缘贸易
+  definition: 国家/地区冲突、外交、贸易摩擦、关键矿产与航运风险影响半导体供应链。
+  subtypes:
+  - taiwan_strait_risk
+  - korea_japan_trade
+  - rare_earth_policy
+  - shipping_disruption
+  - sanction_retaliation
+  - energy_security
+  public_indicators:
+  - 政府公告
+  - 海关数据
+  - 国际新闻
+  - 关键矿产价格
+  - 航运/能源公开数据
+  paid_optional:
+  - 地缘政治风险数据库
+  - 专业大宗商品数据
+  difficulty: M
+  base_severity: S0-S2
+  examples:
+  - 稀土出口限制
+  - 关键海峡航运中断
+  - 双边科技协议变化
+  impact_metrics:
+  - supply_availability
+  - logistics_delay
+  - compliance_risk
+  - cost_inflation
+  - inventory_buffer
+- id: natural_operational_risk
+  name: 自然/运营风险
+  definition: 地震、火灾、停电、缺水、污染、罢工、网络安全等造成生产中断或交付风险。
+  subtypes:
+  - earthquake
+  - fire
+  - power_outage
+  - water_shortage
+  - chemical_leak
+  - strike
+  - cybersecurity_incident
+  - fab_shutdown
+  public_indicators:
+  - 公司公告
+  - 地方政府/消防/气象/电力公告
+  - 可靠媒体快讯
+  - 社交视频的地理核验
+  paid_optional:
+  - 灾害/保险风险库
+  - 供应链风控平台
+  difficulty: E-M for occurrence, H for capacity impact
+  base_severity: S0-S3
+  examples:
+  - 晶圆厂火灾
+  - 中国台湾地震影响厂区
+  - 关键化学品工厂停产
+  impact_metrics:
+  - downtime
+  - wafer_starts
+  - yield_loss
+  - shipment_delay
+  - insurance_cost
+- id: investment_ma_financing
+  name: 投融资/并购
+  definition: IPO、并购、私募融资、政府基金、合资建厂、资产剥离等。
+  subtypes:
+  - ipo
+  - merger_acquisition
+  - strategic_investment
+  - government_fund
+  - joint_venture
+  - capacity_subsidy
+  - asset_sale
+  public_indicators:
+  - 交易所/SEC/公司公告
+  - 监管审批
+  - 地方政府公示
+  - 工商信息
+  - 新闻稿
+  paid_optional:
+  - PitchBook/CB Insights/Crunchbase Pro
+  - 投行数据库
+  difficulty: M
+  base_severity: S1-S3
+  examples:
+  - 存储公司IPO
+  - 设备企业被并购
+  - 地方基金投资先进封装项目
+  impact_metrics:
+  - funding_runway
+  - capacity_plan
+  - competitive_structure
+  - localization_progress
+- id: sentiment_social
+  name: 舆情/社交弱信号
+  definition: 高管言论、招聘、社区抗议、工程师讨论、社交平台爆料等早期信号。
+  subtypes:
+  - executive_comment
+  - hiring_signal
+  - layoff_signal
+  - community_protest
+  - engineer_discussion
+  - rumor_leak
+  public_indicators:
+  - X/LinkedIn/微博/公众号/招聘网站/Reddit/Hacker News
+  - 公司官方社媒
+  paid_optional:
+  - 社媒监听平台
+  - 舆情数据库
+  difficulty: E for collection, H for verification
+  base_severity: S2-S3, verified cap can rise
+  examples:
+  - 大厂招聘先进封装工程师
+  - 工程师讨论产品交期
+  - 厂区附近社区抗议
+  impact_metrics:
+  - signal_strength
+  - verification_need
+  - narrative_momentum
+  - early_warning_value
+- id: talent_org
+  name: 人才/组织
+  definition: 核心高管变动、关键团队招聘/裁员、研发中心设立、组织重组。
+  subtypes:
+  - executive_change
+  - rd_center_opening
+  - mass_hiring
+  - layoff
+  - team_reorg
+  - talent_poaching
+  public_indicators:
+  - 公司公告
+  - LinkedIn/招聘网站
+  - 新闻稿
+  - 监管披露
+  - 员工公开资料
+  paid_optional:
+  - 人才数据库
+  - 企业工商/招聘高级数据
+  difficulty: M
+  base_severity: S2-S3
+  examples:
+  - 先进封装团队扩招
+  - EDA核心高管离职
+  - AI芯片团队裁员
+  impact_metrics:
+  - rd_velocity
+  - execution_risk
+  - strategic_focus
+  - cost_control
+- id: security_compliance
+  name: 安全/合规
+  definition: 网络攻击、数据泄露、制裁违规调查、反腐、供应链审计失败等。
+  subtypes:
+  - cyberattack
+  - data_breach
+  - export_violation_probe
+  - audit_failure
+  - fraud
+  - product_recall
+  public_indicators:
+  - 公司公告
+  - SEC 8-K/监管文件
+  - 执法机构公告
+  - 安全研究员披露
+  - 可靠媒体
+  paid_optional:
+  - 安全情报平台
+  - 法律数据库
+  difficulty: M-H
+  base_severity: S0-S3
+  examples:
+  - 晶圆厂勒索软件导致停工
+  - 出口管制违规调查
+  - 关键客户审计失败
+  impact_metrics:
+  - downtime
+  - legal_liability
+  - customer_trust
+  - compliance_cost
+  - shipment_delay
+relations:
+- type: MENTIONS
+  from: Evidence
+  to: Entity
+- type: ASSERTS
+  from: Evidence
+  to: Event
+- type: INVOLVES
+  from: Event
+  to: Organization/ProductTechnology/Geography
+- type: AFFECTS
+  from: Event
+  to: SupplyChainNode/MarketIndicator
+- type: DEPENDS_ON
+  from: SupplyChainNode/ProductTechnology
+  to: SupplyChainNode/ProductTechnology
+- type: SUPPLIES_TO
+  from: Organization
+  to: Organization/SupplyChainNode
+- type: HAS_SOURCE
+  from: Evidence/Event
+  to: Source
+- type: TRIGGERS_ALERT
+  from: Event
+  to: Alert
+- type: VALIDATED_BY
+  from: Event/Claim
+  to: Evidence/MarketIndicator
+- type: CONTRADICTS
+  from: Evidence/Claim
+  to: Evidence/Claim
+- type: NEXT_CHECKPOINT
+  from: Event
+  to: ValidationSignal

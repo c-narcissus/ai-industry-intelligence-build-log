@@ -1,0 +1,12 @@
+请使用 semiconductor-intel-codex-builder skill，
+在当前仓库搭建半导体行业情报多智能体系统 MVP。
+
+具体要求：
+1. 从 skill 的 templates/project 生成项目结构。
+2. 保留 demo mode，无需 API key 也能运行。
+3. 实现 FastAPI + Streamlit dashboard。
+4. 实现事件分类、实体识别、S0-S3 severity_score。
+5. 实现 Supply Chain、Financial、Policy、Forecast、Report、QA demo agents。
+6. 添加 .codex/agents 下的 architecture/data/agent-contract/QA reviewer。
+7. 运行 pytest，确认测试通过。
+8. 最后给我运行命令和下一步扩展建议。
